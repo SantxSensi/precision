@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX PAINEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#8b0000 0%,#000 70%);
+  font-family:'Oxanium',sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,0,0,.25),transparent 60%),
+    radial-gradient(circle at 70% 80%,rgba(255,0,0,.18),transparent 65%);
+  animation:bgMove 6s infinite alternate ease-in-out;
+}
+@keyframes bgMove{to{transform:scale(1.15)}}
+
+@keyframes enterSite{
+  from{opacity:0;transform:scale(.85) translateY(40px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes enterPanel{
+  from{opacity:0;transform:translateX(60px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes enterTab{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  width:94%;
+  max-width:560px;
+  background:rgba(0,0,0,.35);
+  border:2px solid rgba(255,0,0,.8);
+  border-radius:28px;
+  padding:40px 30px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 45px rgba(255,0,0,.75);
+  text-align:center;
+}
+
+.site-enter{animation:enterSite 1.1s ease}
+.panel-enter{animation:enterPanel .9s ease}
+.tab-enter{animation:enterTab .7s ease}
+
+.title{
+  font-family:'Orbitron',sans-serif;
+  font-size:32px;
+  font-weight:900;
+  color:#ff1a1a;
+  letter-spacing:4px;
+  text-shadow:0 0 35px rgba(255,0,0,1);
+  margin-bottom:26px;
+}
+
+.support{
+  position:fixed;
+  top:16px;
+  right:22px;
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  letter-spacing:2px;
+  color:#ff1a1a;
+  cursor:pointer;
+  text-shadow:0 0 15px red;
+  z-index:2;
+}
+
+button, select, input{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:20px;
+  border:2px solid rgba(255,0,0,.7);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:14px;
+}
+
+button{
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:2px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff0000,#5a0000);
+  animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 12px rgba(255,0,0,.4)}
+  50%{box-shadow:0 0 28px rgba(255,0,0,.9)}
+  100%{box-shadow:0 0 12px rgba(255,0,0,.4)}
+}
+
+.hidden{display:none}
+
+.bar{
+  height:14px;
+  background:#300;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:18px;
+}
+.bar span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff0000,#ff4d4d);
+  animation:load 4.5s forwards;
+}
+@keyframes load{to{width:100%}}
+
+.ok{color:#00ff7f;font-weight:700}
+
+.switch{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:14px 0;
+}
+.toggle{
+  width:54px;height:28px;background:#222;border-radius:20px;position:relative;cursor:pointer;
+}
+.toggle::before{
+  content:"";width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.3s;
+}
+.toggle.active{background:#ff1a1a}
+.toggle.active::before{left:28px}
+
+/* CONFIRMAÇÃO PERFORMANCE */
+.confirm{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.6);
+  font-size:90px;
+  color:#00ff7f;
+  opacity:0;
+  transition:.4s;
+  z-index:9999;
+}
+.confirm.show{
+  opacity:.85;
+  transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="support" onclick="openDiscord()">SUPORTE</div>
+
+<div class="center" id="home">
+  <div class="card site-enter">
+    <div class="title">SANTX PAINEL 🩸</div>
+    <button onclick="openLogin()">ENTRAR</button>
+  </div>
+</div>
+
+<div class="center hidden" id="login">
+  <div class="card panel-enter">
+    <div class="title">ACESSO RESTRITO</div>
+    <input type="password" id="senha" placeholder="DIGITE A SENHA">
+    <button onclick="checkPassword()">LIBERAR ACESSO</button>
+  </div>
+</div>
+
+<div class="center hidden" id="panel">
+  <div class="card panel-enter">
+    <button onclick="gerador()">GERADOR DE SENSI</button>
+    <button onclick="performance()">PERFORMANCE</button>
+    <button onclick="fps()">FPS BOOSTER</button>
+    <div id="content"></div>
+  </div>
+</div>
+
+<div class="center hidden" id="sensiPage">
+  <div class="card panel-enter" id="sensiResult"></div>
+</div>
+
+<script>
+const home=document.getElementById("home");
+const login=document.getElementById("login");
+const panel=document.getElementById("panel");
+const content=document.getElementById("content");
+const sensiPage=document.getElementById("sensiPage");
+const sensiResult=document.getElementById("sensiResult");
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+function openDiscord(){window.open('https://discord.gg/santxsensi')}
+
+function openLogin(){
+  content.innerHTML="";
+  home.classList.add("hidden");
+  login.classList.remove("hidden");
+}
+
+function checkPassword(){
+  if(document.getElementById("senha").value==="Santx10"){
+    content.innerHTML="";
+    login.classList.add("hidden");
+    panel.classList.remove("hidden");
+  }else alert("Senha incorreta")
+}
+
+/* ===== GERADOR ===== */
+function gerador(){
+content.innerHTML=`
+<div class="tab-enter">
+<button onclick="device()">📱 Escolha seu dispositivo</button>
+</div>`
+}
+
+function device(){
+content.innerHTML=`
+<div class="tab-enter">
+<select id="dev">
+<option>IPHONE</option>
+<option>ANDROID</option>
+</select>
+<button onclick="sens()">🎯 Escolha sua Sensibilidade</button>
+</div>`
+}
+
+function sens(){
+content.innerHTML=`
+<div class="tab-enter">
+<select id="nivel">
+<option value="alta">Sensi Alta</option>
+<option value="media">Sensi Média</option>
+<option value="baixa">Sensi Baixa</option>
+</select>
+<button onclick="criar()">CRIAR</button>
+</div>`
+}
+
+function criar(){
+content.innerHTML=`
+<div class="tab-enter">
+<div class="bar"><span></span></div>
+<p>⚙️ Criando sensibilidade...</p>
+<p>🧠 Sensibilidade otimizada...</p>
+<p>🔥 Ajustando precisão...</p>
+</div>`
+setTimeout(()=>{
+content.innerHTML+=`<button onclick="acessarSensibilidade()">ACESSAR SENSIBILIDADE</button>`
+},4600)
+}
+
+function acessarSensibilidade(){
+const nivel=document.getElementById("nivel").value;
+const botao=nivel==="alta"?r(18,28):nivel==="media"?r(29,40):r(41,55);
+
+panel.classList.add("hidden");
+sensiPage.classList.remove("hidden");
+
+sensiResult.innerHTML=`
+<div class="title">SENSIBILIDADE FINAL</div>
+<div class="result">
+🎯 Geral: ${r(175,195)}<br>
+🔴 Ponto Vermelho: ${r(120,145)}<br>
+🔍 2X: ${r(150,175)}<br>
+🔭 4X: ${r(130,155)}<br><br>
+🩸 Tipo de Sangue: ${nivel==="alta"?"Desativado":"Clássico"}<br>
+🔘 Botão de Atirar: ${botao}
+</div>
+<button onclick="voltarPainel()">VOLTAR AO PAINEL</button>`
+}
+
+function voltarPainel(){
+sensiPage.classList.add("hidden");
+panel.classList.remove("hidden");
+content.innerHTML="";
+}
+
+/* ===== PERFORMANCE ===== */
+function performance(){
+content.innerHTML=`
+<div class="tab-enter">
+<div class="switch"><span>Melhorar Ping</span><button onclick="ping(this)">ATIVAR</button></div>
+<div class="switch">
+<select onchange="fpsAtivar(this)">
+<option selected disabled>Aumentar FPS</option>
+<option>60 FPS</option>
+<option>120 FPS</option>
+<option>240 FPS</option>
+</select>
+</div>
+<button onclick="otimizar(this)">Otimizar agora</button>
+</div>`
+}
+
+function ping(btn){
+btn.insertAdjacentHTML("beforebegin","<p class='ok'>✅ Ping otimizado com sucesso</p>")
+}
+
+function fpsAtivar(sel){
+content.insertAdjacentHTML("beforeend",`
+<p>⚙️ Otimizando FPS...</p>
+<p>🧹 Limpando cache...</p>
+<p class="ok">✅ ${sel.value} ativado com sucesso</p>
+`)
+}
+
+function otimizar(btn){
+btn.style.display="none";
+content.insertAdjacentHTML("beforeend",`
+<div class="bar"><span></span></div>
+<p>🚀 Otimizando sistema...</p>
+<p>🧠 Ajustando recursos...</p>
+`)
+setTimeout(()=>{
+mostrarConfirmacao();
+content.innerHTML+=`<p class="ok">✅ Celular otimizado com sucesso</p>`;
+btn.style.display="block";
+},4500)
+}
+
+function mostrarConfirmacao(){
+const c=document.createElement("div");
+c.className="confirm show";
+c.innerText="✅";
+document.body.appendChild(c);
+setTimeout(()=>c.classList.remove("show"),1200);
+setTimeout(()=>c.remove(),1800);
+}
+
+/* ===== FPS BOOSTER ===== */
+function fps(){
+content.innerHTML=`
+<div class="switch"><span>Melhorar FPS</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+<div class="switch"><span>Melhorar Touch</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+<div class="switch"><span>Otimizar Sensibilidade</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+<button>ATIVAR FPS BOOSTER 🩸</button>`
+}
+</script>
+
+</body>
+</html>
